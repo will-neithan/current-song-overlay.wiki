@@ -36,13 +36,6 @@ The last step to successfully run all scripts is to manually unblock the downloa
 
 I am not sure the exact wording of the error, however it was clear that there was a problem with spaces in the folder names. The setup file I tried to run was located in _"..\Stream OBS\CurrentSong\"_ but the path that the error message showed ended with the space. The error looked something like this, _"..\Stream" is not recognized.._. I solved this issue by extracting the whole overlay from the downloaded _.zip_ to a location with no spaces in the namespace. My choice was _"C:\NoSpaceDirectory\CurrentSong"_.
 
-* ".config" file not found
-
-I have already made a pull request for this. The issue is that in the source files there exists _config.json.example_ file but the _setup.ps1_ script wants _.config.example_ file. It is needed however to keep the file _config.json.example_ because it is used by _deno.exe_. So to fix this open file _setup.ps1_ (do not mistake for _setup.bat_) in editor and change the second line from: <br>
-`$configFile = ".config";`<br>
-to: <br>
-`$configFile = "config.json";`
-
 * Unexpected status SERVICE_PAUSED in response to START control
 
 This was not precisely an error message it was an output from the _nssm.exe_ third party app I believe. When I went to services list in Windows the CurrentSong service was in state _Paused_. Neither _start.bat_ nor _restart-service.bat_ worked to fix it. This can be caused by many issues: missing files, incorrect paths. The best is to fetch the error logs mentioned in the first bullet point and they should guide you to finding the problem. The link with error logs setup contains entries from other users with different issues connected to this SERVICE_PAUSED issue.
